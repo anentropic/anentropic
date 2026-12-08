@@ -1,0 +1,15 @@
+---
+import { getEntry, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+
+// Rendered from the repo's README.md, which is also the GitHub profile page.
+const readme = await getEntry("profile", "readme");
+if (!readme) throw new Error("README.md not found");
+const { Content } = await render(readme);
+---
+
+<Base title="Selected projects | anentropic" description="Selected projects by anentropic.">
+  <article class="projects">
+    <Content />
+  </article>
+</Base>

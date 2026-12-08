@@ -1,0 +1,5 @@
+.obsidian/*
+!.obsidian/app.json
+!.obsidian/templates.json
+!.obsidian/core-plugins.json
+.trash/

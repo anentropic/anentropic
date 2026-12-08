@@ -1,0 +1,62 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Notes and writing by anentropic." } = Astro.props;
+const path = Astro.url.pathname;
+const nav = [
+  { href: "/", label: "Blog", current: path === "/" || path.startsWith("/blog/") },
+  { href: "/projects/", label: "Selected projects", current: path.startsWith("/projects/") },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="alternate" type="application/rss+xml" title="anentropic" href="/rss.xml" />
+  </head>
+  <body class:list={{ "with-aside": Astro.slots.has("aside") }}>
+    <header class="site">
+      <a class="name" href="/">anentropic</a>
+      <nav>
+        {
+          nav.map((item) => (
+            <a href={item.href} aria-current={item.current ? "page" : undefined}>
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+    </header>
+    <div class="content">
+      <main>
+        <slot />
+      </main>
+      {
+        Astro.slots.has("aside") && (
+          <aside>
+            <slot name="aside" />
+          </aside>
+        )
+      }
+    </div>
+    <footer class="site">
+      <a href="/rss.xml">RSS</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/anentropic" rel="me">GitHub</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://bsky.app/profile/anentropic.bsky.social" rel="me">Bluesky</a>
+    </footer>
+  </body>
+</html>
