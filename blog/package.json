@@ -1,0 +1,22 @@
+{
+  "name": "anentropic-blog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/markdown-satteri": "^0.4.10",
+    "@astrojs/rss": "^4.0.20",
+    "astro": "^7.4.14",
+    "github-slugger": "^2.0.0",
+    "satteri": "^0.11.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.20.7",
+    "typescript": "^6.0.3"
+  }
+}

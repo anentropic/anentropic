@@ -1,0 +1,74 @@
+# Builds anentropic.com: the root page with Jekyll, as GitHub Pages always has,
+# and the blog under /blog with Astro, then deploys both as one Pages site.
+# Needs Settings > Pages > Source set to "GitHub Actions".
+
+name: Pages
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      # The root page: README.md rendered by the same Jekyll build branch-deployed
+      # Pages used. _config.yml keeps blog/ out of it.
+      - uses: actions/jekyll-build-pages@v1.0.13
+        with:
+          source: ./
+          destination: ./_site
+          token: ${{ github.token }}
+
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: blog/package-lock.json
+
+      - name: Build the blog
+        working-directory: blog
+        run: |
+          npm ci
+          npm run build
+
+      - name: Put the blog under /blog
+        run: |
+          # The Jekyll step runs in a container and leaves _site owned by root.
+          sudo chown -R "$(id -u):$(id -g)" _site
+          cp -R blog/dist _site/blog
+
+      - uses: actions/upload-pages-artifact@v5.0.0
+        if: github.event_name != 'pull_request'
+        with:
+          path: ./_site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5.0.1

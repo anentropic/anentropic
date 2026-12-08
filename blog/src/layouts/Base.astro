@@ -1,0 +1,40 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Notes and writing by anentropic." } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="alternate" type="application/rss+xml" title="anentropic blog" href={`${base}/rss.xml`} />
+  </head>
+  <body>
+    <header class="site">
+      <a href="/">anentropic</a>
+      <span aria-hidden="true">/</span>
+      <a href={`${base}/`}>blog</a>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site">
+      <a href={`${base}/rss.xml`}>RSS</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/anentropic">GitHub</a>
+    </footer>
+  </body>
+</html>
