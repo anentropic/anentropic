@@ -1,9 +1,12 @@
-# Blog
+# anentropic.com
 
-The blog at [anentropic.com/blog](https://anentropic.com/blog/), built with
-[Astro](https://astro.build). The root page of anentropic.com is still the repo's
-`README.md`, rendered by GitHub Pages' Jekyll build; `.github/workflows/pages.yml`
-builds both and deploys them together.
+The whole of [anentropic.com](https://anentropic.com/), built with [Astro](https://astro.build)
+and deployed by `.github/workflows/pages.yml`:
+
+- `/` lists the posts, which live at `/blog/<slug>/` (`/blog/` redirects to `/`).
+- `/projects/` ("Selected projects") renders the repo's `README.md`, which is also the
+  GitHub profile page, so editing the README updates both.
+- `/rss.xml` is the feed.
 
 ## Writing
 
@@ -39,7 +42,7 @@ Post names must be unique across the vault, since links and URLs use the name, n
 ```sh
 cd blog
 npm install
-npm run dev      # http://localhost:4321/blog/, drafts included
+npm run dev      # http://localhost:4321/, drafts included
 npm run build    # type check, then build to dist/
 ```
 

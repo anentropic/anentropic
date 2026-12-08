@@ -37,7 +37,13 @@ body {
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
 header.site, footer.site { color: var(--muted); display: flex; gap: 0.5rem; }
-header.site { margin-bottom: 2.5rem; font-weight: 600; }
+header.site { margin-bottom: 2.5rem; justify-content: space-between; flex-wrap: wrap; }
+header.site .name { font-weight: 600; color: var(--fg); }
+header.site nav { display: flex; gap: 1.25rem; }
+header.site nav a { color: var(--muted); }
+header.site nav a[aria-current="page"] { color: var(--fg); font-weight: 600; }
+.projects h4 { margin-top: 0.25rem; color: var(--muted); font-weight: 400; }
+.projects li { margin-bottom: 1.5rem; }
 footer.site { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.9em; }
 h1, h2, h3 { line-height: 1.25; }
 h1 { font-size: 2em; margin: 0 0 0.5rem; }

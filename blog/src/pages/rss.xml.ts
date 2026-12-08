@@ -5,7 +5,7 @@ import { getPosts, postUrl } from "../posts.ts";
 export async function GET(context: APIContext) {
   const posts = await getPosts();
   return rss({
-    title: "anentropic blog",
+    title: "anentropic",
     description: "Notes and writing by anentropic.",
     site: context.site ?? "https://anentropic.com",
     items: posts.map((post) => ({

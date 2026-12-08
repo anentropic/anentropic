@@ -1,5 +1,5 @@
-# Builds anentropic.com: the root page with Jekyll, as GitHub Pages always has,
-# and the blog under /blog with Astro, then deploys both as one Pages site.
+# Builds anentropic.com with Astro (blog/) and deploys it to GitHub Pages:
+# the post list at /, posts under /blog/, and README.md as /projects/.
 # Needs Settings > Pages > Source set to "GitHub Actions".
 
 name: Pages
@@ -27,36 +27,22 @@ jobs:
         with:
           persist-credentials: false
 
-      # The root page: README.md rendered by the same Jekyll build branch-deployed
-      # Pages used. _config.yml keeps blog/ out of it.
-      - uses: actions/jekyll-build-pages@v1.0.13
-        with:
-          source: ./
-          destination: ./_site
-          token: ${{ github.token }}
-
       - uses: actions/setup-node@v7.2.0
         with:
           node-version: 24
           cache: npm
           cache-dependency-path: blog/package-lock.json
 
-      - name: Build the blog
+      - name: Build the site
         working-directory: blog
         run: |
           npm ci
           npm run build
 
-      - name: Put the blog under /blog
-        run: |
-          # The Jekyll step runs in a container and leaves _site owned by root.
-          sudo chown -R "$(id -u):$(id -g)" _site
-          cp -R blog/dist _site/blog
-
       - uses: actions/upload-pages-artifact@v5.0.0
         if: github.event_name != 'pull_request'
         with:
-          path: ./_site
+          path: ./blog/dist
 
   deploy:
     if: github.event_name != 'pull_request'

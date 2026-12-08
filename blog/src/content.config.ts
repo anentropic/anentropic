@@ -21,4 +21,9 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { posts };
+// The repo's README.md: the GitHub profile, and the site's "Selected projects" page.
+const profile = defineCollection({
+  loader: glob({ base: "..", pattern: "README.md" }),
+});
+
+export const collections = { posts, profile };

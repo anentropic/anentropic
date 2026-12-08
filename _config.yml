@@ -1,4 +1,0 @@
-# GitHub Pages builds the root page (README.md) with Jekyll. The blog in blog/
-# is built separately by Astro (see .github/workflows/pages.yml), so Jekyll skips it.
-exclude:
-  - blog

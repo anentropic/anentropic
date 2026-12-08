@@ -9,7 +9,7 @@ export async function getPosts(): Promise<Post[]> {
 }
 
 export function postUrl(post: Post): string {
-  return `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${post.id}/`;
+  return `/blog/${post.id}/`;
 }
 
 export function formatDate(date: Date): string {
