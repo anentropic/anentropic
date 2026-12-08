@@ -1,5 +1,3 @@
-[![anentropic](https://gh-stats.com/api/anentropic?theme=clean)](https://gh-stats.com)
-
 # Selected projects
 
 - ### [anagrapheus](https://github.com/anentropic/anagrapheus)

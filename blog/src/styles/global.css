@@ -36,6 +36,19 @@ body {
 }
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
+/* Pages with a sidebar (the home page) widen to fit it, and stack it below on narrow screens. */
+body.with-aside { max-width: 66rem; }
+@media (min-width: 60rem) {
+  body.with-aside .content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 3.5rem;
+    align-items: start;
+  }
+}
+aside { margin-top: 3rem; }
+@media (min-width: 60rem) { aside { margin-top: 0; } }
+aside .stats img { display: block; width: 100%; max-width: 420px; height: auto; }
 header.site, footer.site { color: var(--muted); display: flex; gap: 0.5rem; }
 header.site { margin-bottom: 2.5rem; justify-content: space-between; flex-wrap: wrap; }
 header.site .name { font-weight: 600; color: var(--fg); }
