@@ -15,9 +15,21 @@ const { Content } = await render(post);
 <Base title={`${post.data.title} | anentropic`} description={post.data.description}>
   <article>
     <h1>{post.data.title}</h1>
-    <p class="meta">
+    <p class="label">
       <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-      {post.data.updated && <> · updated {formatDate(post.data.updated)}</>}
+      {
+        post.data.updated && (
+          <>
+            <span class="sep">·</span>updated {formatDate(post.data.updated)}
+          </>
+        )
+      }
+      {post.data.tags.map((tag) => (
+        <>
+          <span class="sep">·</span>
+          <span class="tag">{tag}</span>
+        </>
+      ))}
       {post.data.draft && <span class="draft">draft</span>}
     </p>
     <Content />

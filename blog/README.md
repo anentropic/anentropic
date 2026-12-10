@@ -47,3 +47,15 @@ npm run build    # type check, then build to dist/
 ```
 
 Pushing to `master` deploys. Pull requests run the same build without deploying.
+
+## Look
+
+Dark theme in `src/styles/global.css`, with self-hosted fonts from Fontsource: Space Grotesk
+for headings, Inter for text, JetBrains Mono for labels. The page background is the E8 root
+system in its Petrie projection, computed by `scripts/e8.py` (needs numpy), which also draws
+the favicon:
+
+```sh
+python3 scripts/e8.py > public/e8.svg
+python3 scripts/e8.py --mark > public/favicon.svg
+```

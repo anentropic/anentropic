@@ -24,11 +24,13 @@ const nav = [
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0a0f1c" />
     <link rel="alternate" type="application/rss+xml" title="anentropic" href="/rss.xml" />
   </head>
   <body class:list={{ "with-aside": Astro.slots.has("aside") }}>
     <header class="site">
-      <a class="name" href="/">anentropic</a>
+      <a class="name" href="/"><img src="/favicon.svg" alt="" width="34" height="34" />anentropic</a>
       <nav>
         {
           nav.map((item) => (

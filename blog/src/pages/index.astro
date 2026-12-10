@@ -6,15 +6,24 @@ const posts = await getPosts();
 ---
 
 <Base title="anentropic">
-  <h1>Blog</h1>
-  {posts.length === 0 && <p>No posts yet.</p>}
+  {posts.length === 0 && <p class="card empty">No posts yet.</p>}
   <ul class="posts">
     {
       posts.map((post) => (
-        <li>
-          <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-          <a href={postUrl(post)}>{post.data.title}</a>
-          {post.data.draft && <span class="draft">draft</span>}
+        <li class="card">
+          <p class="label">
+            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+            {post.data.tags.map((tag) => (
+              <>
+                <span class="sep">·</span>
+                <span class="tag">{tag}</span>
+              </>
+            ))}
+            {post.data.draft && <span class="draft">draft</span>}
+          </p>
+          <h2>
+            <a href={postUrl(post)}>{post.data.title}</a>
+          </h2>
           {post.data.description && <p>{post.data.description}</p>}
         </li>
       ))
@@ -22,10 +31,10 @@ const posts = await getPosts();
   </ul>
   <a slot="aside" class="stats" href="https://gh-stats.com">
     <img
-      src="https://gh-stats.com/api/anentropic?theme=clean"
+      src="https://gh-stats.com/api/anentropic?theme=dark"
       alt="anentropic's GitHub stats: commits, pull requests, activity and languages"
       width="420"
-      height="1412"
+      height="1362"
       loading="lazy"
     />
   </a>

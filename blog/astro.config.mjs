@@ -14,6 +14,6 @@ export default defineConfig({
       // Posts live at /blog/<slug>/.
       mdastPlugins: [obsidianLinks({ base: "/blog" })],
     }),
-    shikiConfig: { themes: { light: "github-light", dark: "github-dark" } },
+    shikiConfig: { theme: "github-dark-dimmed" },
   },
 });
