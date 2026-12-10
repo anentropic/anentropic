@@ -56,9 +56,9 @@ function frontmatterSlug(path: string): string | undefined {
 }
 
 /** Post name (as Obsidian links it, case-insensitive) to URL slug. */
-function postIndex(): Map<string, string> {
+export function postIndex(vault: string = POSTS_DIR): Map<string, string> {
   const index = new Map<string, string>();
-  for (const path of walk(POSTS_DIR)) {
+  for (const path of walk(vault)) {
     if (extname(path) !== ".md") continue;
     const name = basename(path, ".md");
     index.set(name.toLowerCase(), postSlug(name, frontmatterSlug(path)));
