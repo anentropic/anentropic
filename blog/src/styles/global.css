@@ -24,7 +24,7 @@
 
 html { background: var(--bg); }
 
-/* The E8 picture: fixed behind everything, scaled past the viewport so its outer ring crops a little. */
+/* The E8 picture: fixed behind everything, as wide as the window (cropped top and bottom on landscape screens). */
 body::before {
   content: "";
   position: fixed;
@@ -32,7 +32,7 @@ body::before {
   z-index: -1;
   background:
     radial-gradient(circle at center, rgb(10 15 28 / 0) 30%, rgb(10 15 28 / 0.55) 72%),
-    url("/e8.svg") center / min(140vh, 140vw) no-repeat;
+    url("/e8.svg") center / 100vw no-repeat;
   opacity: 0.9;
   pointer-events: none;
 }
