@@ -30,18 +30,20 @@ const nav = [
   </head>
   <body class:list={{ "with-aside": Astro.slots.has("aside") }}>
     <header class="site">
-      <a class="name" href="/"><img src="/favicon.svg" alt="" width="34" height="34" />anentropic</a>
-      <nav>
-        {
-          nav.map((item) => (
-            <a href={item.href} aria-current={item.current ? "page" : undefined}>
-              {item.label}
-            </a>
-          ))
-        }
-      </nav>
+      <div class="wrap">
+        <a class="name" href="/">anentropic</a>
+        <nav>
+          {
+            nav.map((item) => (
+              <a href={item.href} aria-current={item.current ? "page" : undefined}>
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
     </header>
-    <div class="content">
+    <div class="content wrap">
       <main>
         <slot />
       </main>
@@ -53,7 +55,7 @@ const nav = [
         )
       }
     </div>
-    <footer class="site">
+    <footer class="site wrap">
       <a href="/rss.xml">RSS</a>
       <span aria-hidden="true">·</span>
       <a href="https://github.com/anentropic" rel="me">GitHub</a>

@@ -38,15 +38,16 @@ body::before {
 }
 
 body {
-  margin: 0 auto;
-  max-width: 50rem;
-  padding: 0 1.25rem 3rem;
+  margin: 0;
+  padding: 0 0 3rem;
   font-family: var(--font-body);
   font-size: 16.5px;
   line-height: 1.65;
   color: var(--fg);
 }
-body.with-aside { max-width: 72rem; }
+/* Page column; wider on pages with a sidebar (the home page). */
+.wrap { max-width: 50rem; margin: 0 auto; padding: 0 1.25rem; }
+body.with-aside .wrap { max-width: 72rem; }
 
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -56,15 +57,25 @@ h1 { font-size: 2.25rem; margin: 0 0 0.5rem; }
 h2 { margin-top: 2em; }
 
 /* Header and footer */
+/* Full-width header panel, pinned to the top as the page scrolls. */
 header.site {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin-bottom: 2.5rem;
+  background: rgb(10 15 28 / 0.94);
+  border-bottom: 1px solid var(--surface-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+header.site .wrap {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 1rem;
-  padding: 1.25rem 0;
-  margin-bottom: 2.5rem;
-  border-bottom: 1px solid var(--surface-border);
+  gap: 0.75rem 1.5rem;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
 }
 header.site .name {
   display: flex;
@@ -75,7 +86,6 @@ header.site .name {
   font-weight: 600;
   color: var(--fg);
 }
-header.site .name img { width: 34px; height: 34px; }
 header.site nav, footer.site {
   display: flex;
   gap: 1.5rem;
@@ -90,6 +100,8 @@ header.site nav a[aria-current="page"] { color: var(--accent); }
 footer.site {
   justify-content: flex-end;
   margin-top: 4rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--surface-border);
 }
