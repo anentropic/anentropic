@@ -44,6 +44,7 @@ cd blog
 npm install
 npm run dev      # http://localhost:4321/, drafts included
 npm run build    # type check, then build to dist/
+npm test         # tests of the Obsidian link plugin (node --test)
 ```
 
-Pushing to `master` deploys. Pull requests run the same build without deploying.
+Pushing to `master` deploys. Pull requests run the same tests and build without deploying.
