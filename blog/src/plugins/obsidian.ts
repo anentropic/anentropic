@@ -10,6 +10,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, dirname, extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseFrontmatter } from "astro/markdown";
 import { slug as githubSlug } from "github-slugger";
 import { defineMdastPlugin } from "satteri";
 
@@ -48,20 +49,16 @@ export function postSlug(fileName: string, frontmatterSlug?: unknown): string {
   return githubSlug(basename(fileName, extname(fileName)));
 }
 
-function frontmatterSlug(path: string): string | undefined {
-  const text = readFileSync(path, "utf8");
-  const fm = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)?.[1];
-  const m = fm && /^slug:\s*["']?([^"'\r\n]+?)["']?\s*$/m.exec(fm);
-  return m ? m[1] : undefined;
-}
-
 /** Post name (as Obsidian links it, case-insensitive) to URL slug. */
 export function postIndex(vault: string = POSTS_DIR): Map<string, string> {
   const index = new Map<string, string>();
   for (const path of walk(vault)) {
     if (extname(path) !== ".md") continue;
     const name = basename(path, ".md");
-    index.set(name.toLowerCase(), postSlug(name, frontmatterSlug(path)));
+    // Astro's own front matter parser, the one the content collection uses, so a link's
+    // slug matches the post's URL (`generateId` in content.config.ts).
+    const { frontmatter } = parseFrontmatter(readFileSync(path, "utf8"));
+    index.set(name.toLowerCase(), postSlug(name, frontmatter.slug));
   }
   return index;
 }
