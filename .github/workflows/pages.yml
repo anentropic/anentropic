@@ -33,10 +33,11 @@ jobs:
           cache: npm
           cache-dependency-path: blog/package-lock.json
 
-      - name: Build the site
+      - name: Test and build the site
         working-directory: blog
         run: |
           npm ci
+          npm test
           npm run build
 
       - uses: actions/upload-pages-artifact@v5.0.0
